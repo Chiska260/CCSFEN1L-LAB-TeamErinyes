@@ -17,7 +17,6 @@ covering the full term.
 | Munar, Franchesca Cassandra C. | Chiska260 | Project Leader & Environment Testing |
 | Cinco, Raju Miguel | raj-student-dev | Documentation & Environment Testing |
 | Asidao, Justin Aquiles | justinasidao | Quality Assurance |
-| <Member 4 name> | <github-username> | <role> |
 
 ## Repository Overview
 
@@ -124,12 +123,6 @@ python labs/lab02/load_dataset.py
 
 Open the notebooks in VS Code, Jupyter, or Google Colab and use
 **Run All** to check that they run top to bottom.
-
-## Data and AI Use
-
-- Lab 02 uses the UCI "Predict Students' Dropout and Academic Success"
-  dataset (id 697), which is publicly licensed.
-- Any AI assistant use is disclosed in each lab's `REPORT.md`.
 
 ## Submission
 
