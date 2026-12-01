@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Lab 03 datasets
+labs/lab03/cifar/
+labs/lab03/data/
