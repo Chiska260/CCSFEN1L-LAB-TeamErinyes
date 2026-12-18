@@ -1,0 +1,228 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{graphicx}
+
+% ---------------------------------------------------------------- A4 page layout
+% 210 mm x 297 mm, 25 mm side margins, 20 mm top margin
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\ifdefined\pdfpagewidth \pdfpagewidth=\paperwidth \pdfpageheight=\paperheight \fi
+\ifdefined\pagewidth \pagewidth=\paperwidth \pageheight=\paperheight \fi
+\setlength{\hoffset}{0pt}
+\setlength{\voffset}{0pt}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{\dimexpr 25mm - 1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 20mm - 1in\relax}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{245mm}
+\setlength{\footskip}{12mm}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{6pt}
+\setlength{\fboxrule}{0.5pt}
+\renewcommand{\arraystretch}{1.35}
+
+% ---------------------------------------------------------------- helpers
+% Check boxes: \yes is ticked, \no is empty
+\newcommand{\tickbox}[1]{{\setlength{\unitlength}{1pt}\raisebox{-0.5pt}{\begin{picture}(8,8)\put(0,0){\framebox(8,8){}}#1\end{picture}}}}
+\newcommand{\no}{\tickbox{}}
+\newcommand{\yes}{\tickbox{\put(0,0.3){\makebox(8,8){\footnotesize$\times$}}}}
+% Small heading inside boxes and tables
+\newcommand{\caps}[1]{\textbf{\footnotesize\MakeUppercase{#1}}}
+% A full-width box
+\newcommand{\fullbox}[1]{\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \setlength{\parskip}{3pt}#1}}}
+% One answer field: a label and a framed box
+\newcommand{\field}[2]{\par\vspace{5pt}\fullbox{\caps{#1}\par\vspace{1pt}#2}\par}
+% A line to write or sign on
+\newcommand{\writeline}[1]{\rule[-0.4ex]{#1}{0.4pt}}
+
+% ---------------------------------------------------------------- topic environment
+\makeatletter
+\newenvironment{topic}[6]{%
+  \expandafter\gdef\csname tb@title@#1\endcsname{#2}%
+  \expandafter\gdef\csname tb@lab@#1\endcsname{#3}%
+  \expandafter\gdef\csname tb@int@#1\endcsname{#5}%
+  \expandafter\gdef\csname tb@fea@#1\endcsname{#6}%
+  \clearpage
+  \noindent\rule{\linewidth}{1.2pt}\par\vspace{2pt}
+  \noindent\caps{Topic #1 \textbar\ #3 \textbar\ #4}\hfill\fbox{\textbf{Rank #1}}\par\vspace{4pt}
+  {\Large\bfseries #2\par}\vspace{6pt}
+  Team interest: \textbf{#5}/5\quad\textbar\quad Feasibility: \textbf{#6}/5\par\vspace{2pt}
+  \noindent\rule{\linewidth}{0.4pt}\par
+}{\par}
+\newcommand{\topicfield}[2]{\csname tb@#1@#2\endcsname}
+
+% ---------------------------------------------------------------- footer with "Page X of Y"
+\def\ps@topicbank{%
+  \let\@oddhead\@empty \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize CCSFEN1L Software Engineering \textbar\ Topic Bank Submission
+    \textbar\ \TeamName\hfil Page \thepage\ of \pageref{tb@lastpage}}%
+  \let\@evenfoot\@oddfoot}
+\AtEndDocument{\label{tb@lastpage}}
+\makeatother
+\pagestyle{topicbank}
+
+% =============================================================================
+%  PART A | TEAM DETAILS
+% =============================================================================
+\newcommand{\TeamName}{Team Erinyes}
+\newcommand{\Section}{BSCS2411A}
+\newcommand{\Repository}{https://github.com/Chiska260/CCSFEN1L-LAB-TeamErinyes}
+\newcommand{\DateSubmitted}{December 18, 2026}
+\newcommand{\Adviser}{}
+\newcommand{\MemberOne}{Munar, Franchesca Cassandra C.}   \newcommand{\RoleOne}{Project Leader \& \mbox{Environment Testing}}
+\newcommand{\MemberTwo}{Cinco, Raju Miguel}   \newcommand{\RoleTwo}{Documentation \& \mbox{Environment Testing}}
+\newcommand{\MemberThree}{Asidao, Justin Aquiles O.} \newcommand{\RoleThree}{Quality Assurance}
+\newcommand{\MemberFour}{}  \newcommand{\RoleFour}{}
+
+\begin{document}
+\thispagestyle{topicbank}
+
+% ---------------------------------------------------------------- title block
+\noindent\rule{\linewidth}{1.2pt}\par\vspace{4pt}
+\caps{CCSFEN1L Software Engineering \textbar\ 2nd Term, A.Y. 2026-2027}\par\vspace{6pt}
+{\LARGE\bfseries Topic Bank Submission\par}\vspace{4pt}
+{\large Three thesis ideas, ranked\par}\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+
+% ---------------------------------------------------------------- team details
+\noindent\begin{tabular}{@{}p{33mm}p{122mm}@{}}
+  \textbf{Team name}      & \TeamName \\
+  \textbf{Section}        & \Section \\
+  \textbf{Repository}     & \texttt{\Repository} \\
+  \textbf{Adviser}        & \Adviser \\
+  \textbf{Date submitted} & \DateSubmitted \\
+\end{tabular}
+
+\vspace{8pt}
+\noindent\begin{tabular}{@{}p{93mm}p{62mm}@{}}
+  \hline
+  \caps{Member} & \caps{Role} \\ \hline
+  \MemberOne   & \RoleOne \\
+  \MemberTwo   & \RoleTwo \\
+  \MemberThree & \RoleThree \\
+  \MemberFour  & \RoleFour \\ \hline
+\end{tabular}
+
+\vspace{12pt}
+\fullbox{\caps{Instructions}\par\small
+  \begin{enumerate}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item Choose your team's \textbf{three strongest ideas} from \texttt{TOPIC\_BANK.md} and rank them; Rank 1 is the topic you most want to propose.
+    \item Fill in every field for each topic, one page per topic. Write in plain, specific sentences, and replace all hint text in italics.
+    \item Cite at least \textbf{two sources} per topic in IEEE style for the closest existing work.
+    \item Score each topic from 1 to 5 for \textbf{team interest} and \textbf{feasibility} (data access, compute, and skills within one term).
+    \item Every member reviews the final version before submission (page \pageref{sec:signoff}).
+    \item Grading: 50 points for this submission and 50 points from the peer evaluation (see the rubric).
+  \end{enumerate}}
+
+% =============================================================================
+%  PART B | THE THREE TOPICS
+% =============================================================================
+
+% ------------------------------------------------------------------ TOPIC 1
+\begin{topic}{1}{Bantay-Sunog: Fire Risk Map and Hotspot Watch for Calamba City}{Lab 02}{Geospatial data engineering}{4}{3}
+
+\field{Idea (one sentence)}{This study will develop and test a web map that scores Calamba City's 250 m cells for fire risk from buildings, roads, and fire stations, judged against inspectors and past fires.}
+
+\field{Problem it addresses}{Inspectors and barangay DRRM officers cannot easily tell which blocks to check first, especially in populated areas. Studies cover Quezon City [1] and Ardabil, Iran [2], not Calamba.}
+
+\field{Closest existing work}{Cruz et al.\ [1] and Noori et al.\ [2] map fire station coverage and vulnerability; we add live data.
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}
+    \item[{[1]}] C. Cruz, T. R. Ong, and M. H. Peralta, ``Service area determination of fire stations in an urban setting through a GIS-based multi-criteria analysis: The case of Quezon City, Philippines,'' \textit{Proc. IEICES}, vol. 8, pp. 412--418, 2022, doi: 10.5109/5909126.
+    \item[{[2]}] S. Noori, A. Mohammadi, T. M. Ferreira, A. G. Gilandeh, and S. J. M. Ardabili, ``Modelling and mapping urban vulnerability index against potential structural fire-related risks: An integrated GIS-MCDM approach,'' \textit{Fire}, vol. 6, no. 3, Art. no. 107, 2023, doi: 10.3390/fire6030107.
+  \end{enumerate}}
+
+\field{Data needed}{OpenStreetMap (ODbL), Google Open Buildings (CC BY 4.0), NASA FIRMS, Open-Meteo (free); BFP incidents via eFOI and inspectors' rankings to check the map.}
+
+\field{Compute needed}{\no~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)}
+
+\field{Biggest risk}{No ground truth, since fire risk is not labeled anywhere. We use a transparent weighted score, check it against experts and any BFP data, and call it screening support.}
+
+\field{Explanation of our work}{In Lab 02 we ran and studied a provided dropout early-warning model (4,424 students). It caught 70\% of Dropout students but only 56\% of the in-between Enrolled ones, so we learned a model should decide who to look at first, not give a final answer. Inspectors in Calamba City, where our campus is, face the same problem: too many blocks and no clear order to start. A ranked map gives them that order, and we rank it first because it is closest to us and builds the data engineering we want.}
+\end{topic}
+
+% ------------------------------------------------------------------ TOPIC 2
+\begin{topic}{2}{Pocket Almanac: Offline Poisonous Plant Checker for Hikers}{Lab 03}{Deep learning and edge AI}{4}{4}
+
+\field{Idea (one sentence)}{This study will develop and test an offline phone app that warns hikers ``toxic'' or ``not sure'' from a photo, trained on 25--40 Philippine plants, scored by toxic recall on trail photos.}
+
+\field{Problem it addresses}{Hikers often have no signal, and apps are unreliable for toxic plants: 82\% genus accuracy for PictureThis [1], 74\% for the best of six apps on real cases [2]. Our gap: offline use, no ``safe'' label.}
+
+\field{Closest existing work}{Mahonski [1] and McNeill [2] tested apps; we add an offline model and toxicity table.
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}\emergencystretch=3em
+    \item[{[1]}] S. Mahonski, E. Furlano, and W. Chiang, ``Validation of a plant identification application using digital images of toxic plants,'' \textit{J. Med. Toxicol.}, vol. 18, no. 2, pp. 159--162, 2022, doi: 10.1007/s13181-022-00877-4.
+    \item[{[2]}] I. McNeill, R. Knoeckel, A. Goggin, C. Wylie, and K. Isoardi, ``Accuracy of plant identification applications to identify plants in suspected poisoning cases referred to the Queensland Poisons Information Centre,'' \textit{Toxicol. Commun.}, vol. 8, no. 1, Art. no. 2377523, 2024, doi: 10.1080/24734306.2024.2377523.
+  \end{enumerate}}
+
+\field{Data needed}{iNaturalist Open Data: 150 to 300 photos per species, per-photo licenses (class use only). A botanist-checked toxicity table (DENR-ERDB, poison center). 100+ trail photos of our own.}
+
+\field{Compute needed}{\yes~Google Colab \quad \no~Laptop \quad \no~Simulator \quad \yes~Device (phone, microcontroller, sensor)}
+
+\field{Biggest risk}{False comfort: a toxic plant called harmless. We rank toxic recall above accuracy, add an ``other plants'' class, and test on unlisted plants.}
+
+\field{Explanation of our work}{In Lab 03 we ran and studied ResNet-18 fine-tuning against training from scratch on 900 CIFAR-10 images. Transfer learning scored 0.855 macro F1 against 0.564, but 43 of 300 were wrong, and a plane against blue sky was called a bird, probably from the background. For a hiker with no signal, that kind of mistake on a toxic plant is the real danger, so we test on trail photos and never say ``safe''. It ranks second: closest to our lab skills, but with the highest safety stakes.}
+\end{topic}
+
+% ------------------------------------------------------------------ TOPIC 3
+\begin{topic}{3}{Hintay: Campus Queue Wait-Time Estimator and Demand Forecaster}{Lab 02}{Classical machine learning and queueing}{3}{4}
+
+\field{Idea (one sentence)}{This study develops and tests a campus queue tool where staff log visits, students see a wait estimate, and staff get an hourly forecast, judged by wait error versus two baselines.}
+
+\field{Problem it addresses}{Students line up at the registrar or cashier without knowing the wait, and offices cannot see their busy hours. Prior work is on call centers [1] and an ER [2].}
+
+\field{Closest existing work}{Ibrahim and Whitt [1] estimate waits from queue length and recent delays; Hijry and Olawoyin [2] predict ER waits with a neural network (MAE 10.80 min). We use [1] as baselines and borrow time-of-day features from [2].
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}
+    \item[{[1]}] R. Ibrahim and W. Whitt, ``Real-time delay estimation based on delay history,'' \textit{Manuf. Serv. Oper. Manag.}, vol. 11, no. 3, pp. 397--415, 2009, doi: 10.1287/msom.1080.0223.
+    \item[{[2]}] H. Hijry and R. Olawoyin, ``Predicting patient waiting time in the queue system using deep learning algorithms in the emergency room,'' \textit{Int. J. Ind. Eng. Oper. Manag.}, vol. 3, no. 1, pp. 33--45, 2021, doi: 10.46254/j.ieom.20210103.
+  \end{enumerate}}
+
+\field{Data needed}{Queue logs from 1 to 2 offices (times only, no names), about 300 visits, with written permission and RA 10173; the registrar's calendar; a SimPy simulator.}
+
+\field{Compute needed}{\no~Google Colab \quad \yes~Laptop \quad \yes~Simulator \quad \no~Device (phone, microcontroller, sensor)}
+
+\field{Biggest risk}{Too little real data, so a learned model may not beat the simple estimate, and an office head must agree in writing first. We report either result and switch ideas if no office agrees.}
+
+\field{Explanation of our work}{In Lab 02 we tested a provided pipeline, where the tuned forest beat logistic regression only slightly (macro F1 0.726 against 0.713), so a fancier model bought little. Hintay comes from a problem we all know: lining up at the registrar or cashier with no idea how long it will take, while the office cannot see its own busy hours. We expect a simple estimate may win, so it ranks third: easiest to build and it runs on a plain laptop, but least novel, and it needs an office to say yes.}
+\end{topic}
+
+% =============================================================================
+%  PART C | SUMMARY AND SIGN-OFF
+% =============================================================================
+\clearpage
+{\Large\bfseries Ranking Summary\par}\vspace{8pt}
+\noindent\begin{tabular}{@{}c p{58mm} l c c c@{}}
+  \hline
+  \caps{Rank} & \caps{Working title} & \caps{From} & \caps{Interest} & \caps{Feasibility} & \caps{Total} \\ \hline
+  1 & \topicfield{title}{1} & \topicfield{lab}{1} & \topicfield{int}{1} & \topicfield{fea}{1} & \the\numexpr\topicfield{int}{1}+\topicfield{fea}{1}\relax \\
+  2 & \topicfield{title}{2} & \topicfield{lab}{2} & \topicfield{int}{2} & \topicfield{fea}{2} & \the\numexpr\topicfield{int}{2}+\topicfield{fea}{2}\relax \\
+  3 & \topicfield{title}{3} & \topicfield{lab}{3} & \topicfield{int}{3} & \topicfield{fea}{3} & \the\numexpr\topicfield{int}{3}+\topicfield{fea}{3}\relax \\
+  \hline
+\end{tabular}
+
+\vspace{10pt}
+\field{Why Rank 1 is our first choice}{Bantay-Sunog has the clearest local use (BFP, city DRRMO, barangays), and our campus is in Calamba City, so we can see the problem ourselves. It uses free public data, needs only laptops, and builds the data engineering we want. Its weak spot is that fire risk has no true label, so we lean on expert rankings and past fires. Its feasibility (3) is below Pocket Almanac's (4), so we would switch to Rank 2 if the BFP denies our request and no officer will rank cells.}
+
+\vspace{8pt}
+{\large\bfseries Team Sign-off\par}\label{sec:signoff}\vspace{2pt}
+We confirm that every member has read this submission, that the ideas are our own, and that every source we used is cited.\par\vspace{6pt}
+{\renewcommand{\arraystretch}{1.8}%
+\noindent\begin{tabular}{@{}p{72mm}p{48mm}p{30mm}@{}}
+  \caps{Member} & \caps{Signature} & \caps{Date} \\ \hline
+  \MemberOne   & \rlap{\raisebox{-1mm}{\makebox[45mm][c]{\includegraphics[height=9mm, trim=0mm 5mm 0mm 5mm, clip]{images/munar_sig.png}}}}\writeline{45mm} & \rlap{\makebox[28mm][c]{\raisebox{0.5ex}{Dec. 18, 2026}}}\writeline{28mm} \\
+  \MemberTwo   & \rlap{\raisebox{-1mm}{\makebox[45mm][c]{\includegraphics[height=9mm, trim=0mm 5mm 0mm 5mm, clip]{images/cinco_sig.png}}}}\writeline{45mm} & \rlap{\makebox[28mm][c]{\raisebox{0.5ex}{Dec. 18, 2026}}}\writeline{28mm} \\
+  \MemberThree & \rlap{\raisebox{-1mm}{\makebox[45mm][c]{\includegraphics[height=9mm, trim=0mm 5mm 0mm 5mm, clip]{images/asidao_sig.png}}}}\writeline{45mm} & \rlap{\makebox[28mm][c]{\raisebox{0.5ex}{Dec. 18, 2026}}}\writeline{28mm} \\
+\end{tabular}}
+
+\vspace{16pt}
+\fullbox{\caps{For the instructor}\par\vspace{4pt}
+  Decision:\quad \no~Approved as ranked \quad \no~Approved, use Rank \writeline{8mm} \quad \no~Revise and resubmit\par\vspace{10pt}
+  Remarks:\par\vspace{12pt}
+  \writeline{\linewidth}\par\vspace{12pt}
+  \writeline{\linewidth}\par\vspace{14pt}
+  Signature \writeline{60mm}\hfill Date \writeline{35mm}}
+
+\end{document}
