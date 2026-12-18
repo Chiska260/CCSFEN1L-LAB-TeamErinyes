@@ -142,7 +142,12 @@
 
 \field{Biggest risk}{No ground truth, since fire risk is not labeled anywhere. We use a transparent weighted score, check it against experts and any BFP data, and call it screening support.}
 
-\field{Explanation of our work}{In Lab 02 we ran and studied a provided dropout early-warning model (4,424 students). It caught 70\% of Dropout students but only 56\% of the in-between Enrolled ones, so we learned a model should decide who to look at first, not give a final answer. Inspectors in Calamba City, where our campus is, face the same problem: too many blocks and no clear order to start. A ranked map gives them that order, and we rank it first because it is closest to us and builds the data engineering we want.}
+\field{Explanation of our work}{From our experience in Lab 02 where we simulated the provided early dropout warning model,
+we were able to catch the 76\% of dropout students but were only 56\% of in-between enrolled
+students. Thus, we learned that a model must be able to decide what to look at first before
+giving a final answer. Inspectors in Calamba City face the same problem: too many blocks
+and no clear order to start. A ranked map gives them that order, and we rank it first because
+it is closest to us and builds the data engineering we want.}
 \end{topic}
 
 % ------------------------------------------------------------------ TOPIC 2
@@ -150,7 +155,10 @@
 
 \field{Idea (one sentence)}{This study will develop and test an offline phone app that warns hikers ``toxic'' or ``not sure'' from a photo, trained on 25--40 Philippine plants, scored by toxic recall on trail photos.}
 
-\field{Problem it addresses}{Hikers often have no signal, and apps are unreliable for toxic plants: 82\% genus accuracy for PictureThis [1], 74\% for the best of six apps on real cases [2]. Our gap: offline use, no ``safe'' label.}
+\field{Problem it addresses}{Hikers often have no signal, and apps are unreliable for toxic plants: 82\% genus accuracy for
+PictureThis [1], 74\% for the best of six apps on real cases [2]. This makes it difficult for them
+to determine whether a plant is safe to touch or forage. Our gap: offline use, no “safe” label.
+}
 
 \field{Closest existing work}{Mahonski [1] and McNeill [2] tested apps; we add an offline model and toxicity table.
   \begin{enumerate}\small\setlength{\itemsep}{0pt}\emergencystretch=3em
@@ -164,7 +172,10 @@
 
 \field{Biggest risk}{False comfort: a toxic plant called harmless. We rank toxic recall above accuracy, add an ``other plants'' class, and test on unlisted plants.}
 
-\field{Explanation of our work}{In Lab 03 we ran and studied ResNet-18 fine-tuning against training from scratch on 900 CIFAR-10 images. Transfer learning scored 0.855 macro F1 against 0.564, but 43 of 300 were wrong, and a plane against blue sky was called a bird, probably from the background. For a hiker with no signal, that kind of mistake on a toxic plant is the real danger, so we test on trail photos and never say ``safe''. It ranks second: closest to our lab skills, but with the highest safety stakes.}
+\field{Explanation of our work}{In Lab 03 we ran and studied ResNet-18 fine-tuning against training from scratch on 900
+CIFAR-10 images. Transfer learning scored 0.855 macro F1 against 0.564, but 43 of 300 were wrong, and a plane against blue sky was called a bird, probably from the background. For
+a hiker with no signal, that kind of mistake on a toxic plant is the real danger, so we test on trail photos and never say “safe”. It ranks second: closest to our lab skills, but with the
+highest safety stakes.}
 \end{topic}
 
 % ------------------------------------------------------------------ TOPIC 3
